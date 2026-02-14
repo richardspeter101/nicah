@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bestie Valentine 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+      padding-top: 50px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    p {
+      font-size: 22px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+      left: 45%;
+      top: 300px;
+    }
+
+    #no {
+      background-color: #999;
+      color: white;
+      left: 55%;
+      top: 300px;
+    }
+
+    img {
+      width: 280px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💖 For my bestie 💖</h1>
+  <p>Nicah… be serious for one second 😌</p>
+  <p><strong>Will you be my Valentine?</strong></p>
+
+  <button id="yes" onclick="yesClicked()">Yes 💕</button>
+  <button id="no">No ❌</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const messages = [
+      "No Nicah don’t 😭",
+      "Stop it 💀",
+      "Nicah nooo",
+      "Be fr right now",
+      "You really hovering over no?"
+    ];
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 150);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      noBtn.textContent = randomMsg;
+    });
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>💐 You chose well, bestie 💐</h1>
+        <p>I knew you had sense 😌💖</p>
+
+        <img src="bestie.jpg" alt="Bestie pic">
+
+        <p style="font-size:26px;">🌸🌷🌹🌺🌼💐🌸🌷🌹🌺🌼💐</p>
+        <p style="font-size:26px;">🌸🌷🌹🌺🌼💐🌸🌷🌹🌺🌼💐</p>
+        <p style="font-size:26px;">🌸🌷🌹🌺🌼💐🌸🌷🌹🌺🌼💐</p>
+
+        <p>Besties forever 🫶</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
